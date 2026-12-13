@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /gracias.html
+# gracias.html usa <meta name="robots" content="noindex">
 
 Sitemap: https://www.zvzgroup.com/sitemap.xml

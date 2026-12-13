@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Descargar facturas XML, PDF y CDR de forma masiva | ZVZ</title>
+    <meta name="description" content="Cómo descargar de una sola vez el XML, PDF y CDR de todas las facturas de compras o ventas de un periodo con ChasquiSol, paso a paso y con límites por plan." />
+    <link rel="canonical" href="https://www.zvzgroup.com/blog/descargar-facturas-xml-pdf-cdr/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+
+    <meta name="theme-color" content="#272e41" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="ZVZ Consulting Group" />
+    <meta property="og:url" content="https://www.zvzgroup.com/blog/descargar-facturas-xml-pdf-cdr/" />
+    <meta property="og:title" content="Cómo descargar facturas XML, PDF y CDR de forma masiva con ChasquiSol" />
+    <meta property="og:description" content="Cómo descargar de una sola vez el XML, PDF y CDR de todas las facturas de compras o ventas de un periodo con ChasquiSol, paso a paso y con límites por plan." />
+    <meta property="og:image" content="https://www.zvzgroup.com/assets/images/blog/descargar-facturas-xml-pdf-cdr.webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="article:published_time" content="2026-12-12" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preload" href="/assets/fonts/ClashDisplay-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <script>document.documentElement.classList.add("js");</script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Cómo descargar facturas XML, PDF y CDR de forma masiva con ChasquiSol",
+      "description": "Cómo descargar de una sola vez el XML, PDF y CDR de todas las facturas de compras o ventas de un periodo con ChasquiSol, paso a paso y con límites por plan.",
+      "image": "https://www.zvzgroup.com/assets/images/blog/descargar-facturas-xml-pdf-cdr.webp",
+      "url": "https://www.zvzgroup.com/blog/descargar-facturas-xml-pdf-cdr/",
+      "mainEntityOfPage": "https://www.zvzgroup.com/blog/descargar-facturas-xml-pdf-cdr/",
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12",
+      "inLanguage": "es-PE",
+      "articleSection": "Recursos",
+      "author": {
+        "@type": "Organization",
+        "name": "ZVZ Consulting Group",
+        "url": "https://www.zvzgroup.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ZVZ Consulting Group",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.zvzgroup.com/assets/images/logo.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://www.zvzgroup.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Publicaciones",
+          "item": "https://www.zvzgroup.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Descarga masiva de facturas",
+          "item": "https://www.zvzgroup.com/blog/descargar-facturas-xml-pdf-cdr/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Se pueden descargar facturas de forma masiva gratis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, con límites. ChasquiSol ofrece 30 días con todos los módulos y, después, un plan gratuito sin vencimiento que incluye el módulo de Comprobantes para 1 empresa, con hasta 30 comprobantes descargados al mes. Para más empresas o comprobantes se necesita un plan de pago."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué archivos se descargan de cada factura?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El PDF (la representación impresa), el XML (el comprobante electrónico) y el CDR (la constancia de recepción de SUNAT) de cada factura, todos juntos en un archivo .zip."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo descargar facturas de compras y de ventas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. En el módulo se elige el libro del SIRE: compras (RCE) o ventas (RVIE), además de la empresa y el periodo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Ver una factura en pantalla consume mi cupo de descargas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Según ChasquiSol, ver un comprobante en el visor no cuenta como descarga; solo cuenta cuando se usa el botón «Descargar»."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Es seguro registrar la clave SOL de mi empresa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ChasquiSol indica que las credenciales se guardan cifradas con AES-256 y no se muestran en texto plano. Aun así, recomienda crear en SOL un usuario secundario solo para esta herramienta, en lugar de usar el usuario principal."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+
+    <header>
+      <nav class="navbar navbar-expand-lg bg-white sticky-top" aria-label="Navegación principal">
+        <div class="container">
+          <a class="navbar-brand" href="/">
+            <img src="/assets/images/logo-dark.webp" alt="ZVZ Consulting Group - Inicio" width="100" height="68" />
+          </a>
+          <button class="navbar-toggler" type="button" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+              <li class="nav-item"><a class="nav-link" href="/nosotros/">Nosotros</a></li>
+              <li class="nav-item"><a class="nav-link" href="/#services">Servicios</a></li>
+              <li class="nav-item"><a class="nav-link active" href="/#blog">Blog</a></li>
+              <li class="nav-item"><a class="nav-link" href="/recursos/">Recursos</a></li>
+              <li class="nav-item"><a class="nav-link" href="/contacto/">Contacto</a></li>
+            </ul>
+            <a
+              href="https://wa.me/51952284292?text=Hola,%20le%C3%AD%20su%20art%C3%ADculo%20sobre%20descarga%20de%20facturas%20y%20quiero%20una%20cotizaci%C3%B3n."
+              class="btn btn-brand ms-lg-3"
+              target="_blank"
+              rel="noopener"
+              ><i class="ri-whatsapp-line me-1" aria-hidden="true"></i> Consulta gratuita</a
+            >
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <article>
+        <header class="article-header article-header-wide">
+          <div class="container article-container">
+            <nav aria-label="Ruta de navegación">
+              <ol class="breadcrumbs breadcrumbs-dark">
+                <li><a href="/">Inicio</a></li>
+                <li><a href="/blog/">Publicaciones</a></li>
+                <li aria-current="page">Descarga masiva de facturas</li>
+              </ol>
+            </nav>
+            <p class="article-category"><a href="/blog/?categoria=recursos">Recursos</a></p>
+            <h1 class="article-title">Cómo descargar facturas XML, PDF y CDR de forma masiva con ChasquiSol</h1>
+            <p class="article-subtitle">Paso a paso para bajar en un solo .zip los archivos de todas las facturas de compras o ventas del periodo, sin descargarlas una por una.</p>
+            <p class="article-meta">
+              <span>Por <strong>Equipo de ZVZ Consulting Group</strong></span>
+              <span><time datetime="2026-12-12">12 de diciembre de 2026</time></span>
+              <span>6 min de lectura</span>
+            </p>
+          </div>
+        </header>
+
+        <div class="container article-layout pb-5">
+          <div class="article-main">
+          <img class="article-cover" src="/assets/images/blog/descargar-facturas-xml-pdf-cdr.webp" alt="Descarga masiva de facturas XML, PDF y CDR con ChasquiSol" width="1200" height="630" fetchpriority="high" />
+
+          <div class="article-content">
+            <p class="lead">
+              Para sustentar el crédito fiscal, responder un requerimiento de
+              SUNAT o simplemente archivar la documentación del mes, el
+              contador necesita el XML, el PDF y el CDR de cada factura.
+              Descargarlos uno por uno desde SUNAT Operaciones en Línea toma
+              horas cuando la empresa tiene decenas o cientos de comprobantes
+              al mes.
+            </p>
+            <p>
+              En esta guía explicamos qué es cada archivo y cómo descargarlos
+              de forma masiva, por empresa y por periodo, con
+              <a href="/recursos/chasquisol/">ChasquiSol</a>, una herramienta
+              web que reúne los trámites SUNAT de varias empresas en un solo
+              panel.
+            </p>
+
+            <h2>XML, PDF y CDR: qué es cada archivo</h2>
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr><th scope="col">Archivo</th><th scope="col">Qué es</th><th scope="col">Para qué sirve</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>XML</strong></td><td>El comprobante electrónico propiamente dicho, firmado digitalmente por el emisor.</td><td>Es el documento con valor tributario; es el que debe conservarse como sustento.</td></tr>
+                  <tr><td><strong>PDF</strong></td><td>La representación impresa del comprobante.</td><td>Facilita la lectura, el envío al cliente y la revisión visual.</td></tr>
+                  <tr><td><strong>CDR</strong></td><td>La Constancia de Recepción que devuelve SUNAT.</td><td>Acredita que el comprobante fue recibido y aceptado.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2>¿Por qué no descargarlas una por una?</h2>
+            <p>
+              En el portal de SUNAT las facturas se consultan y descargan de
+              forma individual. Con pocos comprobantes no es un problema, pero
+              un estudio contable que lleva varias empresas puede pasar horas
+              cada mes repitiendo la misma consulta, con el riesgo de omitir
+              algún archivo.
+            </p>
+            <p>
+              El módulo <strong>Comprobantes</strong> de ChasquiSol permite,
+              según su propia descripción, descargar todas las facturas del
+              periodo de una sola vez, con el PDF, el XML y el CDR de cada una,
+              todo junto en un archivo .zip.
+            </p>
+
+            <h2>Paso a paso: descarga masiva con ChasquiSol</h2>
+            <ol class="service-steps">
+              <li><strong>Cree su cuenta.</strong> Solo se pide nombre, correo y contraseña, sin tarjeta. Luego valide su correo. Durante los primeros 30 días tiene todos los módulos.</li>
+              <li><strong>Registre la empresa.</strong> Agregue la empresa e ingrese sus credenciales SOL; ChasquiSol indica que quedan cifradas. Recomendamos usar un usuario secundario de SOL creado solo para esta herramienta.</li>
+              <li><strong>Entre al módulo Comprobantes.</strong> Elija la empresa, el libro del SIRE (compras o ventas) y el periodo.</li>
+              <li><strong>Seleccione las facturas.</strong> Puede marcar comprobantes sueltos o el periodo completo. Si solo necesita revisar una factura, ábrala en el visor: verla en pantalla no consume su cupo de descargas.</li>
+              <li><strong>Pulse «Descargar».</strong> Una barra muestra el avance. La descarga sigue corriendo aunque cambie de módulo y la herramienta le avisa cuando termina.</li>
+              <li><strong>Guarde el .zip.</strong> Los archivos llegan ordenados en carpetas. Guarde cada .zip con el nombre de la empresa y el mes para encontrarlo fácilmente.</li>
+            </ol>
+
+            <aside class="article-cta">
+              <p class="article-cta-title">50 % de descuento los 2 primeros meses</p>
+              <p class="mb-3">
+                Si se registra en ChasquiSol desde nuestra página, obtiene un
+                50 % de descuento en los dos primeros meses de cualquier plan
+                de pago.
+              </p>
+              <a href="https://www.chasquisol.com/?ref=zvz#registro" class="btn btn-brand" target="_blank" rel="noopener">Probar ChasquiSol</a>
+            </aside>
+
+            <h2>¿Cuántas facturas puedo descargar al mes?</h2>
+            <p>El límite depende del plan. Según los planes publicados por ChasquiSol:</p>
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr><th scope="col">Plan</th><th scope="col">Precio mensual</th><th scope="col">Empresas</th><th scope="col">Descargas al mes</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Gratis</td><td>Sin costo</td><td>1</td><td>Hasta 30</td></tr>
+                  <tr><td>Básico</td><td class="text-nowrap">S/ 29 + IGV</td><td>30</td><td>Hasta 1,500</td></tr>
+                  <tr><td>ChasquiSol</td><td class="text-nowrap">S/ 49 + IGV</td><td>100</td><td>Hasta 5,000</td></tr>
+                  <tr><td>Enterprise</td><td>A medida</td><td>A medida</td><td>A medida</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Si llega al límite del mes, puede seguir viendo los comprobantes
+              en pantalla; para descargar más, debe esperar al mes siguiente o
+              pasar a un plan con más cupo. Con nuestro descuento, los dos
+              primeros meses del plan Básico cuestan S/ 14.50 + IGV y los del
+              plan ChasquiSol, S/ 24.50 + IGV.
+            </p>
+
+            <h2>Buenas prácticas al descargar y archivar comprobantes</h2>
+            <ul>
+              <li><strong>Use un usuario secundario de SOL</strong> con acceso solo a lo necesario, en lugar del usuario principal de la empresa.</li>
+              <li><strong>Descargue al cierre de cada mes</strong>, una vez que el registro de compras o ventas del SIRE esté completo.</li>
+              <li><strong>Ordene por empresa y periodo:</strong> una carpeta por empresa y un .zip por mes y libro.</li>
+              <li><strong>Conserve el XML</strong>, no solo el PDF: el XML es el comprobante electrónico con valor tributario.</li>
+              <li><strong>Guarde una copia de respaldo</strong> fuera de su computadora, por ejemplo en la nube, durante el plazo en que SUNAT puede fiscalizar.</li>
+            </ul>
+
+            <h2>Lo que conviene saber antes de empezar</h2>
+            <ul>
+              <li>ChasquiSol es un producto privado e independiente, sin vinculación con SUNAT.</li>
+              <li>No emite comprobantes electrónicos ni presenta declaraciones; trabaja con la información que ya figura en SUNAT.</li>
+              <li>Según su web, el módulo Comprobantes trabaja con las facturas del periodo registradas en el SIRE, de compras o de ventas.</li>
+            </ul>
+
+            <h2>Preguntas frecuentes</h2>
+            <h3>¿Se pueden descargar facturas de forma masiva gratis?</h3>
+            <p>Sí, con límites. ChasquiSol ofrece 30 días con todos los módulos y, después, un plan gratuito sin vencimiento que incluye el módulo de Comprobantes para 1 empresa, con hasta 30 comprobantes descargados al mes. Para más empresas o comprobantes se necesita un plan de pago.</p>
+            <h3>¿Qué archivos se descargan de cada factura?</h3>
+            <p>El PDF (la representación impresa), el XML (el comprobante electrónico) y el CDR (la constancia de recepción de SUNAT) de cada factura, todos juntos en un archivo .zip.</p>
+            <h3>¿Puedo descargar facturas de compras y de ventas?</h3>
+            <p>Sí. En el módulo se elige el libro del SIRE: compras (RCE) o ventas (RVIE), además de la empresa y el periodo.</p>
+            <h3>¿Ver una factura en pantalla consume mi cupo de descargas?</h3>
+            <p>No. Según ChasquiSol, ver un comprobante en el visor no cuenta como descarga; solo cuenta cuando se usa el botón «Descargar».</p>
+            <h3>¿Es seguro registrar la clave SOL de mi empresa?</h3>
+            <p>ChasquiSol indica que las credenciales se guardan cifradas con AES-256 y no se muestran en texto plano. Aun así, recomienda crear en SOL un usuario secundario solo para esta herramienta, en lugar de usar el usuario principal.</p>
+
+
+            <aside class="article-cta">
+              <p class="article-cta-title">¿Prefiere que su contabilidad la lleve un estudio?</p>
+              <p class="mb-3">
+                Con nuestro servicio de outsourcing contable registramos sus
+                compras y ventas, archivamos sus comprobantes y presentamos sus
+                declaraciones cada mes. Le enviamos una propuesta en menos de
+                24 horas.
+              </p>
+              <a href="#cotizacion" class="btn btn-brand">Solicitar cotización</a>
+            </aside>
+
+            <h2>Conclusión</h2>
+            <p>
+              Descargar el XML, el PDF y el CDR de cada factura es parte del
+              trabajo mensual de todo contador. Hacerlo de forma masiva, por
+              empresa y por periodo, ahorra horas y reduce el riesgo de que
+              falte un comprobante cuando SUNAT lo pida.
+            </p>
+
+            <div class="article-sources">
+              <p class="article-sources-title">Fuentes</p>
+              <ul>
+                <li>ChasquiSol, página principal: módulos, planes y límites de comprobantes (chasquisol.com), consultada el 12 de diciembre de 2026.</li>
+                <li>ChasquiSol, guía «Descargar facturas XML y CDR gratis» (chasquisol.com/guias), actualizada el 6 de noviembre de 2026.</li>
+                <li>ChasquiSol, guía «¿Es seguro dar la clave SOL?» (chasquisol.com/guias).</li>
+              </ul>
+            </div>
+
+            <p class="article-disclaimer">
+              Los precios, límites y funciones de ChasquiSol corresponden a la
+              información publicada en su web a la fecha indicada y pueden
+              cambiar. El descuento del 50 % aplica a los dos primeros meses de
+              un plan de pago para cuentas registradas desde nuestro enlace.
+            </p>
+          </div>
+
+          <p class="article-jump">También le puede interesar: <a href="/blog/libros-contables-obligatorios/">Libros contables obligatorios según su régimen tributario y nivel de ingresos</a></p>
+
+          <div class="article-author">
+            <img src="/assets/images/apple-touch-icon.png" alt="" width="56" height="56" loading="lazy" />
+            <div>
+              <p class="article-author-name">ZVZ Consulting Group S.A.C.</p>
+              <p class="mb-0">Estudio contable en Lima especializado en asesoría contable, tributaria y laboral para pequeñas y medianas empresas.</p>
+            </div>
+          </div>
+
+          <section id="cotizacion" class="article-form theme-shadow" aria-labelledby="cotizacion-titulo">
+            <h2 id="cotizacion-titulo" class="h3 fw-semibold mb-2">Solicite una cotización</h2>
+            <p class="mb-4">Indíquenos los datos de su empresa y le responderemos en menos de 24 horas.</p>
+            <form id="contact-form" action="https://formsubmit.co/info@zvzgroup.com" method="POST" class="row g-3">
+              <input type="hidden" name="_subject" value="Cotización desde el blog: Descarga masiva de facturas" />
+              <input type="hidden" name="origen" value="Blog: Descarga masiva de facturas" />
+              <input type="hidden" name="_next" value="https://www.zvzgroup.com/gracias.html" />
+              <input type="hidden" name="_captcha" value="false" />
+              <div class="form-honey" aria-hidden="true">
+                <label for="f-honey">No completar</label>
+                <input type="text" id="f-honey" name="_honey" tabindex="-1" autocomplete="off" />
+              </div>
+              <div class="col-md-6">
+                <label for="f-nombre" class="visually-hidden">Nombre y apellido</label>
+                <input type="text" id="f-nombre" class="form-control" placeholder="Nombre y apellido" name="nombre" autocomplete="name" required />
+              </div>
+              <div class="col-md-6">
+                <label for="f-correo" class="visually-hidden">Correo electrónico</label>
+                <input type="email" id="f-correo" class="form-control" placeholder="Correo electrónico" name="correo" autocomplete="email" required />
+              </div>
+              <div class="col-12">
+                <label for="f-telefono" class="visually-hidden">Teléfono o WhatsApp</label>
+                <input type="tel" id="f-telefono" class="form-control" placeholder="Teléfono / WhatsApp" name="telefono" autocomplete="tel" required />
+              </div>
+              <div class="col-12">
+                <label for="f-mensaje" class="visually-hidden">Servicio requerido y datos de la empresa</label>
+                <textarea id="f-mensaje" name="mensaje" rows="4" class="form-control" placeholder="Servicio requerido, régimen tributario, rubro y número de trabajadores" required></textarea>
+              </div>
+              <div class="form-group col-12 d-grid">
+                <button type="submit" class="btn btn-brand">Enviar solicitud</button>
+              </div>
+              <div class="col-12">
+                <p class="form-privacy mb-0">
+                  Al enviar este formulario acepta nuestra
+                  <a href="/politica-de-privacidad.html">política de privacidad</a>.
+                </p>
+              </div>
+              <div class="col-12" id="form-status" role="status" aria-live="polite"></div>
+            </form>
+          </section>
+
+          <p class="mt-5"><a href="/blog/" class="blog-link blog-link-back">Volver a publicaciones</a></p>
+          </div>
+          <aside class="article-aside" aria-label="Publicaciones recomendadas" data-recomendados></aside>
+        </div>
+      </article>
+    </main>
+
+    <footer class="bg-dark">
+      <div class="footer-bottom">
+        <div class="container text-center">
+          <p class="mb-0">
+            © <span class="js-year">2026</span> ZVZ Consulting Group S.A.C. — RUC 20606416122 ·
+            <a href="/politica-de-privacidad.html">Política de privacidad</a>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <a
+      href="https://wa.me/51952284292?text=Hola,%20le%C3%AD%20su%20art%C3%ADculo%20sobre%20descarga%20de%20facturas%20y%20quiero%20una%20cotizaci%C3%B3n."
+      class="whatsapp-float"
+      target="_blank"
+      rel="noopener"
+      aria-label="Escríbenos por WhatsApp"
+      ><i class="ri-whatsapp-fill" aria-hidden="true"></i
+    ></a>
+
+    <script src="/assets/js/main.js" defer></script>
+    <script src="/assets/js/recomendados.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Funciones de Excel para contadores: fórmulas con ejemplos | ZVZ</title>
+    <meta name="description" content="Funciones de Excel para contadores: BUSCARX, SUMAR.SI.CONJUNTO, REDONDEAR, SI.ERROR y tablas dinámicas, con ejemplos de registros contables." />
+    <link rel="canonical" href="https://www.zvzgroup.com/blog/funciones-de-excel-para-contadores/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+
+    <meta name="theme-color" content="#272e41" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="ZVZ Consulting Group" />
+    <meta property="og:url" content="https://www.zvzgroup.com/blog/funciones-de-excel-para-contadores/" />
+    <meta property="og:title" content="Funciones de Excel que todo contador debe conocer, con ejemplos prácticos" />
+    <meta property="og:description" content="BUSCARX, SUMAR.SI.CONJUNTO, REDONDEAR, SI.ERROR y tablas dinámicas, con ejemplos aplicados a contabilidad." />
+    <meta property="og:image" content="https://www.zvzgroup.com/assets/images/blog/funciones-de-excel-para-contadores.webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="article:published_time" content="2026-12-12" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preload" href="/assets/fonts/ClashDisplay-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <script>document.documentElement.classList.add("js");</script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Funciones de Excel que todo contador debe conocer, con ejemplos prácticos",
+      "description": "Funciones de Excel para contadores: BUSCARX, SUMAR.SI.CONJUNTO, REDONDEAR, SI.ERROR y tablas dinámicas, con ejemplos de registros contables.",
+      "image": "https://www.zvzgroup.com/assets/images/blog/funciones-de-excel-para-contadores.webp",
+      "url": "https://www.zvzgroup.com/blog/funciones-de-excel-para-contadores/",
+      "mainEntityOfPage": "https://www.zvzgroup.com/blog/funciones-de-excel-para-contadores/",
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12",
+      "inLanguage": "es-PE",
+      "articleSection": "Excel",
+      "author": {
+        "@type": "Organization",
+        "name": "ZVZ Consulting Group",
+        "url": "https://www.zvzgroup.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ZVZ Consulting Group",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.zvzgroup.com/assets/images/logo.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://www.zvzgroup.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Publicaciones",
+          "item": "https://www.zvzgroup.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Funciones de Excel para contadores",
+          "item": "https://www.zvzgroup.com/blog/funciones-de-excel-para-contadores/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué diferencia hay entre BUSCARV y BUSCARX?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "BUSCARX es la versión moderna: busca en cualquier dirección, no necesita que la columna buscada esté a la izquierda, permite indicar un valor si no encuentra el dato y no se rompe al insertar columnas. BUSCARV solo busca hacia la derecha y requiere indicar el número de columna."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué no cuadran los céntimos en mis reportes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Normalmente porque las celdas muestran valores redondeados pero Excel suma los decimales completos. Usar REDONDEAR en cada cálculo intermedio, por ejemplo =REDONDEAR(B2*18%;2) para el IGV, hace que los totales coincidan con los comprobantes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué función conviene para resumir las compras por proveedor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SUMAR.SI.CONJUNTO, si necesita el total de proveedores específicos con una o varias condiciones, o una tabla dinámica, si quiere un resumen completo de todos los proveedores por mes."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+
+    <header>
+      <nav class="navbar navbar-expand-lg bg-white sticky-top" aria-label="Navegación principal">
+        <div class="container">
+          <a class="navbar-brand" href="/">
+            <img src="/assets/images/logo-dark.webp" alt="ZVZ Consulting Group - Inicio" width="100" height="68" />
+          </a>
+          <button class="navbar-toggler" type="button" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+              <li class="nav-item"><a class="nav-link" href="/nosotros/">Nosotros</a></li>
+              <li class="nav-item"><a class="nav-link" href="/#services">Servicios</a></li>
+              <li class="nav-item"><a class="nav-link active" href="/#blog">Blog</a></li>
+              <li class="nav-item"><a class="nav-link" href="/recursos/">Recursos</a></li>
+              <li class="nav-item"><a class="nav-link" href="/contacto/">Contacto</a></li>
+            </ul>
+            <a
+              href="https://wa.me/51952284292?text=Hola,%20le%C3%AD%20su%20art%C3%ADculo%20sobre%20Excel%20y%20quiero%20una%20cotizaci%C3%B3n."
+              class="btn btn-brand ms-lg-3"
+              target="_blank"
+              rel="noopener"
+              ><i class="ri-whatsapp-line me-1" aria-hidden="true"></i> Consulta gratuita</a
+            >
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <article>
+        <header class="article-header article-header-wide">
+          <div class="container article-container">
+            <nav aria-label="Ruta de navegación">
+              <ol class="breadcrumbs breadcrumbs-dark">
+                <li><a href="/">Inicio</a></li>
+                <li><a href="/blog/">Publicaciones</a></li>
+                <li aria-current="page">Funciones de Excel para contadores</li>
+              </ol>
+            </nav>
+            <p class="article-category"><a href="/blog/?categoria=excel">Excel</a></p>
+            <h1 class="article-title">Funciones de Excel que todo contador debe conocer, con ejemplos prácticos</h1>
+            <p class="article-subtitle">Fórmulas para buscar comprobantes, conciliar cuentas y resumir información contable, con ejemplos listos para usar.</p>
+            <p class="article-meta">
+              <span>Por <strong>Equipo de ZVZ Consulting Group</strong></span>
+              <span><time datetime="2026-12-12">12 de diciembre de 2026</time></span>
+              <span>8 min de lectura</span>
+            </p>
+          </div>
+        </header>
+
+        <div class="container article-layout pb-5">
+          <div class="article-main">
+          <img class="article-cover" src="/assets/images/blog/funciones-de-excel-para-contadores.webp" alt="Funciones de Excel para contadores: BUSCARX, SUMAR.SI.CONJUNTO, REDONDEAR, SI.ERROR y tablas dinámicas" width="1200" height="630" fetchpriority="high" />
+
+          <div class="article-content">
+            <p class="lead">
+              Excel sigue siendo la herramienta más utilizada en los
+              departamentos contables: para conciliar cuentas, revisar
+              registros de compras y ventas, preparar reportes y validar la
+              información antes de declararla. Dominar unas pocas funciones
+              permite ahorrar horas de trabajo y reducir errores.
+            </p>
+            <p>
+              Estas son las funciones que consideramos imprescindibles, con
+              ejemplos aplicados al trabajo contable diario.
+            </p>
+
+            <h2>1. BUSCARX: encontrar datos en otra tabla</h2>
+            <p>
+              Permite buscar un valor, como el RUC de un proveedor o el número
+              de un comprobante, y traer un dato relacionado desde otra tabla.
+            </p>
+            <p><code>=BUSCARX(A2; Proveedores!A:A; Proveedores!B:B; "No encontrado")</code></p>
+            <p>
+              <strong>Uso contable:</strong> completar la razón social de los
+              proveedores a partir del RUC en el Registro de Compras, o
+              verificar si una factura del reporte de SUNAT figura en su
+              registro. En versiones anteriores de Excel puede usarse
+              <code>BUSCARV</code>.
+            </p>
+
+            <h2>2. SUMAR.SI.CONJUNTO: totales con condiciones</h2>
+            <p>Suma los valores que cumplen una o varias condiciones.</p>
+            <p><code>=SUMAR.SI.CONJUNTO(Compras!F:F; Compras!B:B; "20123456789"; Compras!C:C; "01")</code></p>
+            <p>
+              <strong>Uso contable:</strong> obtener el total comprado a un
+              proveedor, el IGV de un mes o el importe por tipo de
+              comprobante. Sus variantes <code>CONTAR.SI.CONJUNTO</code> y
+              <code>PROMEDIO.SI.CONJUNTO</code> funcionan igual.
+            </p>
+
+            <h2>3. REDONDEAR: que cuadren los céntimos</h2>
+            <p>
+              Excel guarda todos los decimales aunque la celda muestre solo
+              dos. Por eso, los totales de un reporte a veces difieren en
+              céntimos de los comprobantes.
+            </p>
+            <p><code>=REDONDEAR(B2*18%; 2)</code></p>
+            <p>
+              <strong>Uso contable:</strong> calcular el IGV, las retenciones,
+              las detracciones o los conceptos de planilla con exactamente dos
+              decimales, igual que en los documentos.
+            </p>
+
+            <h2>4. SI y SI.ERROR: validar y controlar errores</h2>
+            <p><code>=SI(D2&gt;700; "Revisar detracción"; "")</code></p>
+            <p><code>=SI.ERROR(BUSCARX(A2; Ventas!A:A; Ventas!E:E); 0)</code></p>
+            <p>
+              <strong>Uso contable:</strong> marcar operaciones que requieren
+              revisión según un monto o condición, y evitar que un dato no
+              encontrado muestre <code>#N/D</code> y rompa los totales.
+            </p>
+
+            <h2>5. Funciones de texto: limpiar y armar datos</h2>
+            <ul>
+              <li><code>=ESPACIOS(A2)</code> elimina espacios sobrantes, frecuentes en datos exportados de sistemas.</li>
+              <li><code>=CONCAT(B2; "-"; C2)</code> une serie y número para formar el código completo del comprobante (por ejemplo, F001-1250).</li>
+              <li><code>=IZQUIERDA(A2; 2)</code> extrae los dos primeros dígitos del RUC para distinguir personas naturales (10) de empresas (20).</li>
+              <li><code>=TEXTO(A2; "00000000")</code> recupera los ceros a la izquierda de un DNI o número de comprobante.</li>
+            </ul>
+
+            <h2>6. Funciones de fecha: periodos y vencimientos</h2>
+            <ul>
+              <li><code>=TEXTO(A2; "aaaamm")</code> convierte una fecha en el periodo tributario (202612).</li>
+              <li><code>=FIN.MES(A2; 0)</code> devuelve el último día del mes de una fecha.</li>
+              <li><code>=SIFECHA(A2; B2; "m")</code> calcula los meses completos entre dos fechas, útil para beneficios laborales.</li>
+            </ul>
+
+            <h2>7. FILTRAR y UNICOS: listas dinámicas</h2>
+            <p><code>=UNICOS(Compras!B2:B500)</code></p>
+            <p><code>=FILTRAR(Compras!A2:G500; Compras!G2:G500="Pendiente")</code></p>
+            <p>
+              <strong>Uso contable:</strong> obtener la lista de proveedores
+              sin duplicados o extraer automáticamente las facturas pendientes
+              de pago.
+            </p>
+
+            <h2>8. Tablas dinámicas: resumir en segundos</h2>
+            <p>
+              Las tablas dinámicas permiten resumir miles de filas sin escribir
+              fórmulas: total de ventas por cliente y mes, gastos por centro de
+              costo o compras por proveedor. Basta con seleccionar los datos,
+              ir a <strong>Insertar &gt; Tabla dinámica</strong> y arrastrar
+              los campos.
+            </p>
+            <p>
+              <strong>Consejo:</strong> convierta primero sus datos en tabla
+              (<strong>Ctrl + T</strong>). Así las fórmulas y tablas dinámicas
+              se actualizan automáticamente cuando agrega nuevas filas.
+            </p>
+
+            <h2>Buenas prácticas para hojas contables</h2>
+            <ul>
+              <li>Mantenga una sola fila por comprobante y una sola columna por dato.</li>
+              <li>No combine celdas en las tablas de datos: dificulta filtrar y resumir.</li>
+              <li>Separe los datos de origen de los reportes, en hojas distintas.</li>
+              <li>Use la validación de datos para limitar los valores permitidos, como tipos de comprobante o centros de costo.</li>
+              <li>Proteja las celdas con fórmulas para evitar que se sobrescriban por error.</li>
+            </ul>
+
+            <aside class="article-cta">
+              <p class="article-cta-title">¿Prefiere que nos encarguemos de su contabilidad?</p>
+              <p class="mb-3">Además de llevar su contabilidad y sus declaraciones, preparamos reportes de gestión claros para que conozca la situación de su empresa cada mes. Le enviamos una propuesta sin compromiso en menos de 24 horas.</p>
+              <a href="#cotizacion" class="btn btn-brand">Solicitar cotización</a>
+            </aside>
+
+            <h2>Preguntas frecuentes</h2>
+            <h3>¿Qué diferencia hay entre BUSCARV y BUSCARX?</h3>
+            <p>BUSCARX es la versión moderna: busca en cualquier dirección, no necesita que la columna buscada esté a la izquierda, permite indicar un valor si no encuentra el dato y no se rompe al insertar columnas. BUSCARV solo busca hacia la derecha y requiere indicar el número de columna.</p>
+            <h3>¿Por qué no cuadran los céntimos en mis reportes?</h3>
+            <p>Normalmente porque las celdas muestran valores redondeados pero Excel suma los decimales completos. Usar REDONDEAR en cada cálculo intermedio, por ejemplo =REDONDEAR(B2*18%;2) para el IGV, hace que los totales coincidan con los comprobantes.</p>
+            <h3>¿Qué función conviene para resumir las compras por proveedor?</h3>
+            <p>SUMAR.SI.CONJUNTO, si necesita el total de proveedores específicos con una o varias condiciones, o una tabla dinámica, si quiere un resumen completo de todos los proveedores por mes.</p>
+
+            <h2>Conclusión</h2>
+            <p>
+              No es necesario conocer cientos de funciones: dominar BUSCARX,
+              SUMAR.SI.CONJUNTO, REDONDEAR, SI.ERROR y las tablas dinámicas
+              cubre la mayor parte del trabajo contable diario y reduce
+              significativamente los errores en los reportes.
+            </p>
+
+            <div class="article-sources">
+              <p class="article-sources-title">Notas</p>
+              <ul>
+                <li>Los nombres de las funciones corresponden a Excel en español. En la versión en inglés: BUSCARX = XLOOKUP, BUSCARV = VLOOKUP, SUMAR.SI.CONJUNTO = SUMIFS, SI.ERROR = IFERROR, REDONDEAR = ROUND, FILTRAR = FILTER, UNICOS = UNIQUE.</li>
+                <li>BUSCARX, FILTRAR y UNICOS están disponibles en Microsoft 365 y Excel 2021 o posteriores.</li>
+                <li>Según la configuración regional de su equipo, el separador de argumentos puede ser coma (,) o punto y coma (;).</li>
+              </ul>
+            </div>
+
+            <p class="article-disclaimer">
+              La información de esta publicación es referencial y está vigente
+              a la fecha indicada. No sustituye una asesoría profesional sobre
+              el caso particular de cada empresa.
+            </p>
+          </div>
+
+          <p class="article-jump">También le puede interesar: <a href="/blog/libros-contables-obligatorios/">Libros contables obligatorios según su régimen tributario y nivel de ingresos</a></p>
+
+          <div class="article-author">
+            <img src="/assets/images/apple-touch-icon.png" alt="" width="56" height="56" loading="lazy" />
+            <div>
+              <p class="article-author-name">ZVZ Consulting Group S.A.C.</p>
+              <p class="mb-0">Estudio contable en Lima especializado en asesoría contable, tributaria y laboral para pequeñas y medianas empresas.</p>
+            </div>
+          </div>
+
+          <section id="cotizacion" class="article-form theme-shadow" aria-labelledby="cotizacion-titulo">
+            <h2 id="cotizacion-titulo" class="h3 fw-semibold mb-2">Solicite una cotización</h2>
+            <p class="mb-4">Indíquenos los datos de su empresa y le responderemos en menos de 24 horas.</p>
+            <form id="contact-form" action="https://formsubmit.co/info@zvzgroup.com" method="POST" class="row g-3">
+              <input type="hidden" name="_subject" value="Cotización desde el blog: Funciones de Excel para contadores" />
+              <input type="hidden" name="origen" value="Blog: Funciones de Excel para contadores" />
+              <input type="hidden" name="_next" value="https://www.zvzgroup.com/gracias.html" />
+              <input type="hidden" name="_captcha" value="false" />
+              <div class="form-honey" aria-hidden="true">
+                <label for="f-honey">No completar</label>
+                <input type="text" id="f-honey" name="_honey" tabindex="-1" autocomplete="off" />
+              </div>
+              <div class="col-md-6">
+                <label for="f-nombre" class="visually-hidden">Nombre y apellido</label>
+                <input type="text" id="f-nombre" class="form-control" placeholder="Nombre y apellido" name="nombre" autocomplete="name" required />
+              </div>
+              <div class="col-md-6">
+                <label for="f-correo" class="visually-hidden">Correo electrónico</label>
+                <input type="email" id="f-correo" class="form-control" placeholder="Correo electrónico" name="correo" autocomplete="email" required />
+              </div>
+              <div class="col-12">
+                <label for="f-telefono" class="visually-hidden">Teléfono o WhatsApp</label>
+                <input type="tel" id="f-telefono" class="form-control" placeholder="Teléfono / WhatsApp" name="telefono" autocomplete="tel" required />
+              </div>
+              <div class="col-12">
+                <label for="f-mensaje" class="visually-hidden">Servicio requerido y datos de la empresa</label>
+                <textarea id="f-mensaje" name="mensaje" rows="4" class="form-control" placeholder="Servicio requerido, régimen tributario, rubro y número de trabajadores" required></textarea>
+              </div>
+              <div class="form-group col-12 d-grid">
+                <button type="submit" class="btn btn-brand">Enviar solicitud</button>
+              </div>
+              <div class="col-12">
+                <p class="form-privacy mb-0">
+                  Al enviar este formulario acepta nuestra
+                  <a href="/politica-de-privacidad.html">política de privacidad</a>.
+                </p>
+              </div>
+              <div class="col-12" id="form-status" role="status" aria-live="polite"></div>
+            </form>
+          </section>
+
+          <p class="mt-5"><a href="/blog/" class="blog-link blog-link-back">Volver a publicaciones</a></p>
+          </div>
+          <aside class="article-aside" aria-label="Publicaciones recomendadas" data-recomendados></aside>
+        </div>
+      </article>
+    </main>
+
+    <footer class="bg-dark">
+      <div class="footer-bottom">
+        <div class="container text-center">
+          <p class="mb-0">
+            © <span class="js-year">2026</span> ZVZ Consulting Group S.A.C. — RUC 20606416122 ·
+            <a href="/politica-de-privacidad.html">Política de privacidad</a>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <a
+      href="https://wa.me/51952284292?text=Hola,%20le%C3%AD%20su%20art%C3%ADculo%20sobre%20Excel%20y%20quiero%20una%20cotizaci%C3%B3n."
+      class="whatsapp-float"
+      target="_blank"
+      rel="noopener"
+      aria-label="Escríbenos por WhatsApp"
+      ><i class="ri-whatsapp-fill" aria-hidden="true"></i
+    ></a>
+
+    <script src="/assets/js/main.js" defer></script>
+    <script src="/assets/js/recomendados.js" defer></script>
+  </body>
+</html>
