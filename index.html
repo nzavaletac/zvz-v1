@@ -49,104 +49,202 @@
     <!-- Datos estructurados -->
     <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
-      "@graph": [
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AccountingService",
+      "@id": "https://www.zvzgroup.com/#empresa",
+      "name": "ZVZ Consulting Group",
+      "alternateName": "ZVZ Estudio Contable",
+      "legalName": "ZVZ Consulting Group S.A.C.",
+      "taxID": "20606416122",
+      "url": "https://www.zvzgroup.com/",
+      "logo": "https://www.zvzgroup.com/assets/images/logo.png",
+      "image": "https://www.zvzgroup.com/assets/images/og-image.jpg",
+      "description": "Estudio contable en Lima, Perú. Asesoría contable, tributaria y laboral para pymes y emprendedores: outsourcing contable, planillas, SIRE y constitución de empresas.",
+      "telephone": "+51952284292",
+      "email": "info@zvzgroup.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Pje. 8",
+        "addressLocality": "Los Olivos",
+        "addressRegion": "Lima",
+        "addressCountry": "PE",
+        "postalCode": "15304"
+      },
+      "areaServed": [
         {
-          "@type": "AccountingService",
-          "@id": "https://www.zvzgroup.com/#empresa",
-          "name": "ZVZ Consulting Group",
-          "alternateName": "ZVZ Estudio Contable",
-          "legalName": "ZVZ Consulting Group S.A.C.",
-          "taxID": "20606416122",
-          "url": "https://www.zvzgroup.com/",
-          "logo": "https://www.zvzgroup.com/assets/images/logo.png",
-          "image": "https://www.zvzgroup.com/assets/images/og-image.jpg",
-          "description": "Estudio contable en Lima, Perú. Asesoría contable, tributaria y laboral para pymes y emprendedores: outsourcing contable, planillas, SIRE y constitución de empresas.",
-          "telephone": "+51952284292",
-          "email": "info@zvzgroup.com",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Psje. 8 El Olivar",
-            "addressLocality": "Los Olivos",
-            "addressRegion": "Lima",
-            "addressCountry": "PE"
-          },
-          "areaServed": [
-            { "@type": "City", "name": "Lima" },
-            { "@type": "Country", "name": "Perú" }
-          ],
-          "priceRange": "$$",
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+51952284292",
-            "contactType": "customer service",
-            "availableLanguage": "es"
-          },
-          "knowsAbout": ["Contabilidad", "Tributación", "SUNAT", "SIRE", "Planillas", "PLAME", "Constitución de empresas", "Derecho laboral"],
-          "hasOfferCatalog": {
-            "@type": "OfferCatalog",
-            "name": "Servicios contables, tributarios y laborales",
-            "itemListElement": [
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Outsourcing contable", "url": "https://www.zvzgroup.com/servicios/outsourcing-contable/" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Asesoría contable", "url": "https://www.zvzgroup.com/servicios/asesoria-contable/" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Asesoría tributaria", "url": "https://www.zvzgroup.com/servicios/asesoria-tributaria/" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Asesoría laboral", "url": "https://www.zvzgroup.com/servicios/asesoria-laboral/" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Constitución de empresas", "url": "https://www.zvzgroup.com/servicios/constitucion-de-empresas/" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Outsourcing de planillas", "url": "https://www.zvzgroup.com/servicios/outsourcing-de-planillas/" } }
-            ]
-          },
-          "sameAs": [
-            "https://web.facebook.com/zvzgroup",
-            "https://www.tiktok.com/@zvzgroup",
-            "https://www.linkedin.com/company/zvz-consulting-group-sac"
-          ]
+          "@type": "City",
+          "name": "Lima"
         },
         {
-          "@type": "WebSite",
-          "@id": "https://www.zvzgroup.com/#web",
-          "url": "https://www.zvzgroup.com/",
-          "name": "ZVZ Consulting Group",
-          "inLanguage": "es-PE",
-          "publisher": { "@id": "https://www.zvzgroup.com/#empresa" }
-        },
-        {
-          "@type": "FAQPage",
-          "@id": "https://www.zvzgroup.com/#faq",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "¿Cuánto cuesta un contador para mi empresa?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Depende de tu régimen tributario, del volumen de comprobantes y de si tienes trabajadores en planilla. Por eso empezamos con un diagnóstico gratuito y luego te enviamos una propuesta a tu medida: pagas solo por lo que tu negocio necesita." }
-            },
-            {
-              "@type": "Question",
-              "name": "¿Qué incluye el outsourcing contable?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Llevamos tu contabilidad completa: registro de compras y ventas, libros electrónicos, declaraciones mensuales ante SUNAT y estados financieros. Cada mes recibes un reporte claro de cómo va tu negocio y cuánto pagarás de impuestos." }
-            },
-            {
-              "@type": "Question",
-              "name": "¿Trabajan con empresas del RUS, RER, Régimen MYPE Tributario y Régimen General?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Sí. Asesoramos a empresas y emprendedores de todos los regímenes tributarios. Si no tienes claro en cuál estás o cuál te conviene más, lo revisamos en el diagnóstico gratuito." }
-            },
-            {
-              "@type": "Question",
-              "name": "¿Qué es el SIRE de SUNAT y mi empresa está obligada?",
-              "acceptedAnswer": { "@type": "Answer", "text": "El SIRE (Sistema Integrado de Registros Electrónicos) es la plataforma de SUNAT para llevar los registros de ventas y de compras. La obligación se ha ido ampliando por etapas; en el diagnóstico verificamos si ya te corresponde y lo implementamos por ti." }
-            },
-            {
-              "@type": "Question",
-              "name": "¿Cuánto demora constituir una empresa?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Nos encargamos de todo el proceso: elección del tipo societario, minuta, inscripción en Registros Públicos y obtención del RUC en SUNAT. Con la documentación completa, empiezas a operar formalmente en días, no en meses." }
-            },
-            {
-              "@type": "Question",
-              "name": "¿Cómo me comunico con mi contador?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Tu empresa tiene un contador asignado que conoce tu negocio. Le escribes directamente por WhatsApp o correo y te responde en menos de 24 horas." }
+          "@type": "Country",
+          "name": "Perú"
+        }
+      ],
+      "priceRange": "$$",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+51952284292",
+        "contactType": "customer service",
+        "availableLanguage": "es"
+      },
+      "knowsAbout": [
+        "Contabilidad",
+        "Tributación",
+        "SUNAT",
+        "SIRE",
+        "Planillas",
+        "PLAME",
+        "Constitución de empresas",
+        "Derecho laboral"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Servicios contables, tributarios y laborales",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Outsourcing contable",
+              "url": "https://www.zvzgroup.com/servicios/outsourcing-contable/"
             }
-          ]
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Asesoría contable",
+              "url": "https://www.zvzgroup.com/servicios/asesoria-contable/"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Asesoría tributaria",
+              "url": "https://www.zvzgroup.com/servicios/asesoria-tributaria/"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Asesoría laboral",
+              "url": "https://www.zvzgroup.com/servicios/asesoria-laboral/"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Constitución de empresas",
+              "url": "https://www.zvzgroup.com/servicios/constitucion-de-empresas/"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Outsourcing de planillas",
+              "url": "https://www.zvzgroup.com/servicios/outsourcing-de-planillas/"
+            }
+          }
+        ]
+      },
+      "sameAs": [
+        "https://web.facebook.com/zvzgroup",
+        "https://www.tiktok.com/@zvzgroup",
+        "https://www.linkedin.com/company/zvz-consulting-group-sac"
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "09:00",
+          "closes": "18:00"
+        }
+      ],
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -11.9820863,
+        "longitude": -77.077334
+      },
+      "hasMap": "https://maps.google.com/?cid=11057933234170578263"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.zvzgroup.com/#web",
+      "url": "https://www.zvzgroup.com/",
+      "name": "ZVZ Consulting Group",
+      "inLanguage": "es-PE",
+      "publisher": {
+        "@id": "https://www.zvzgroup.com/#empresa"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.zvzgroup.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuesta un contador para mi empresa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depende de tu régimen tributario, del volumen de comprobantes y de si tienes trabajadores en planilla. Por eso empezamos con un diagnóstico gratuito y luego te enviamos una propuesta a tu medida: pagas solo por lo que tu negocio necesita."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué incluye el outsourcing contable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Llevamos tu contabilidad completa: registro de compras y ventas, libros electrónicos, declaraciones mensuales ante SUNAT y estados financieros. Cada mes recibes un reporte claro de cómo va tu negocio y cuánto pagarás de impuestos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Trabajan con empresas del RUS, RER, Régimen MYPE Tributario y Régimen General?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Asesoramos a empresas y emprendedores de todos los regímenes tributarios. Si no tienes claro en cuál estás o cuál te conviene más, lo revisamos en el diagnóstico gratuito."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué es el SIRE de SUNAT y mi empresa está obligada?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El SIRE (Sistema Integrado de Registros Electrónicos) es la plataforma de SUNAT para llevar los registros de ventas y de compras. La obligación se ha ido ampliando por etapas; en el diagnóstico verificamos si ya te corresponde y lo implementamos por ti."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto demora constituir una empresa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nos encargamos de todo el proceso: elección del tipo societario, minuta, inscripción en Registros Públicos y obtención del RUC en SUNAT. Con la documentación completa, empiezas a operar formalmente en días, no en meses."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo me comunico con mi contador?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tu empresa tiene un contador asignado que conoce tu negocio. Le escribes directamente por WhatsApp o correo y te responde en menos de 24 horas."
+          }
         }
       ]
     }
+  ]
+}
     </script>
   </head>
   <body>
@@ -718,7 +816,8 @@
                 <i class="ri-map-pin-2-fill" aria-hidden="true"></i>
                 <div>
                   <small>Dirección</small>
-                  <span>Psje. 8 El Olivar, Los Olivos - Lima</span>
+                  <span>Pje. 8, Los Olivos 15304 - Lima</span>
+                  <span class="d-block contact-hours">Lun. a vie. · 9:00 a. m. a 6:00 p. m.</span>
                 </div>
               </div>
             </div>
@@ -844,7 +943,7 @@
               <div class="line"></div>
               <address>
                 <ul>
-                  <li>Psje. 8 El Olivar, Los Olivos - Lima</li>
+                  <li>Pje. 8, Los Olivos 15304 - Lima</li>
                   <li>
                     <a
                       href="https://wa.me/51952284292?text=Hola,%20quiero%20agendar%20una%20consulta%20gratuita%20para%20mi%20empresa."
@@ -856,6 +955,7 @@
                   <li>
                     <a href="mailto:info@zvzgroup.com">info@zvzgroup.com</a>
                   </li>
+                  <li>Lunes a viernes, 9:00 a. m. a 6:00 p. m.</li>
                 </ul>
               </address>
             </div>
